@@ -1,6 +1,6 @@
 {
-  "versionCode": 17,
-  "versionName": "2.7",
+  "versionCode": 18,
+  "versionName": "2.8",
   "releaseDate": "2026-12-24",
   "releaseNotes": [
     "월간 요약과 매출 배지를 구분하고 날짜별 거래 카드를 개선했습니다.",
