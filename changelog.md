@@ -1,5 +1,10 @@
 # 변경 이력
 
+## 2026-12-24 · 소비노트 v2.2 업데이트 정보
+
+- `sobinote/version.json`에 소비노트 2.2(13)의 공개일과 변경 사항을 추가했습니다.
+- 앱이 확인하는 `downloadUrl`은 GitHub 최신 릴리스 페이지로 유지하고, `apkUrl`에 v2.2의 sobinote.apk 직접 다운로드 주소를 기록했습니다.
+
 ## 2026-12-06 · 홈페이지 v1.1.0
 
 - 보코라 v1.7과 데이오라 v1.6의 기능과 버전 정보를 갱신했습니다 (`index.html`, `apps/memora.html`, `apps/timora.html`).
