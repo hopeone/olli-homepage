@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="일기 앱 데이오라, 거래·정산 앱 식대노트, 음성 메모 앱 보코라, 수입·지출 기록 앱 소비노트를 소개합니다.">
+  <meta name="description" content="속초·고성 버스 위치 앱 바다버스, 일기 앱 데이오라, 거래·정산 앱 식대노트, 음성 메모 앱 보코라, 수입·지출 기록 앱 소비노트를 소개합니다.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="OLLI | 일상을 위한 Android 앱">
-  <meta property="og:description" content="일기 앱 데이오라, 거래·정산 앱 식대노트, 음성 메모 앱 보코라, 수입·지출 기록 앱 소비노트를 소개합니다.">
+  <meta property="og:description" content="속초·고성 버스 위치 앱 바다버스, 일기 앱 데이오라, 거래·정산 앱 식대노트, 음성 메모 앱 보코라, 수입·지출 기록 앱 소비노트를 소개합니다.">
   <meta property="og:url" content="https://olli.co.kr/">
   <link rel="canonical" href="https://olli.co.kr/">
   <link rel="stylesheet" href="assets/style.css">
@@ -26,8 +26,9 @@
       <div class="wrap hero-layout">
         <div>
           <h1>일상의 기록을<br>더 간편하게.</h1>
-          <p class="lead">일기와 음성 메모부터 거래와 지출까지.<br>OLLI는 일상을 정리하는 Android 앱을 만듭니다.</p>
+          <p class="lead">일기와 음성 메모부터 거래와 지출까지.<br>이동과 기록을 돕는 OLLI의 Android 앱을 만나보세요.</p>
           <a class="btn" href="#apps">앱 살펴보기 <span aria-hidden="true">↓</span></a>
+          <a class="card-link" href="#about">OLLI 소개</a>
         </div>
         <!-- 아래 파일명으로 실제 PNG를 추가하면 site.js가 첫 화면과 앱 카드에 표시합니다. -->
         <div class="hero-media">
@@ -51,6 +52,39 @@
         <h2 id="apps-heading">OLLI의 앱</h2>
         <!-- 앱 소개, 아이콘 경로와 이동 링크는 앱별 영역에서 관리합니다. -->
         <div class="catalog-grid">
+          <article class="catalog-tile tile-bus" aria-labelledby="bus-title">
+            <div class="tile-copy">
+              <img class="app-icon" src="assets/app-icons/badabus.png" width="60" height="60" alt="">
+              <div class="tile-heading">
+                <h3 id="bus-title">바다버스</h3>
+                <span lang="en">BadaBus v0.3</span>
+              </div>
+              <strong class="status">비공개 테스트</strong>
+              <p>속초·고성 시내버스와 마을버스의 실시간 위치와 운행 방향을 지도에서 확인하세요.</p>
+              <ul class="tile-features" aria-label="주요 기능">
+                <li>실시간 버스 위치</li><li>운행 방향</li><li>내 위치 확인</li>
+              </ul>
+              <a class="card-link" href="#bus-details" aria-label="바다버스 자세히 보기">자세히 보기 ↗</a>
+              <div class="tile-distribution" id="bus-details">
+                <p>현재 위치를 확인할 때 위치 권한을 사용합니다. 테스트 중에는 실시간 정보가 늦게 표시되거나 수신되지 않을 수 있습니다.</p>
+                <a class="card-link" href="badabus/privacy.html">개인정보처리방침</a>
+                <a class="card-link" href="badabus/terms.html">이용약관</a>
+              </div>
+            </div>
+            <img class="product-screenshot" src="assets/screenshots/badabus.jpg" width="1080" height="2316" alt="속초 지도에서 노선 번호와 방향별 버스 위치를 보여 주는 바다버스 화면">
+            <div class="test-guide">
+              <h3>Google Play 비공개 테스트</h3>
+              <p>세 단계 모두 <strong>같은 Google 계정</strong>으로 진행해 주세요.</p>
+              <ol>
+                <li><a href="https://groups.google.com/g/badabus-test">Google 그룹 가입 ↗</a></li>
+                <li><a href="https://play.google.com/apps/testing/com.hopeone.badabus">비공개 테스트 참여 ↗</a>
+                  <small>영어 화면에서는 <b lang="en">Become a tester</b>를 누르세요.</small>
+                </li>
+                <li><a href="https://play.google.com/store/apps/details?id=com.hopeone.badabus">Google Play 설치 ↗</a></li>
+              </ol>
+              <small>패키지명 · com.hopeone.badabus</small>
+            </div>
+          </article>
           <article class="catalog-tile tile-dayora" aria-labelledby="dayora-title">
             <div class="tile-copy">
               <img class="app-icon" src="assets/app-icons/timora.webp" width="60" height="60" alt="">
@@ -58,6 +92,7 @@
                 <h3 id="dayora-title">데이오라</h3>
                 <span><span lang="en">Dayora</span> v1.6</span>
               </div>
+              <strong class="status">APK 배포</strong>
               <p>일기와 사진을 날짜별로 남기고, 달력이나 검색으로 지난 기록을 찾아보세요.</p>
               <ul class="tile-features" aria-label="주요 기능">
                 <li>날짜별 일기와 여러 장의 사진 첨부</li>
@@ -75,6 +110,7 @@
                 <h3 id="vocora-title">보코라</h3>
                 <span><span lang="en">Vocora</span> v1.7</span>
               </div>
+              <strong class="status">APK 배포</strong>
               <p>떠오른 생각을 음성이나 텍스트로 남기고, 끝낸 메모는 체크박스로 표시하세요.</p>
               <ul class="tile-features" aria-label="주요 기능">
                 <li>한국어 음성 인식과 텍스트 메모</li>
@@ -90,7 +126,9 @@
               <img class="app-icon" src="assets/app-icons/ledger.webp" width="60" height="60" alt="">
               <div class="tile-heading">
                 <h3 id="ledger-title">식대노트</h3>
+                <span lang="en">Sikdaebook v1.8.2</span>
               </div>
+              <strong class="status">APK 배포</strong>
               <p>거래처별 거래와 상환을 기록하고 정산 내역과 남은 금액을 한눈에 확인하세요.</p>
               <ul class="tile-features" aria-label="주요 기능">
                 <li>거래처별 거래 기록</li>
@@ -106,16 +144,18 @@
               <img class="app-icon" src="assets/app-icons/sobinote.svg" width="60" height="60" alt="">
               <div class="tile-heading">
                 <h3 id="sobinote-title">소비노트</h3>
+                <span lang="en">Sobinote v3.1</span>
               </div>
+              <strong class="status">APK 배포</strong>
               <p>수입과 지출을 기록하고 영수증 사진을 첨부해 거래 내역을 정리할 수 있습니다.</p>
               <ul class="tile-features" aria-label="주요 기능">
                 <li>수입·지출 기록</li>
                 <li>영수증 사진 첨부</li>
                 <li>거래 내역 검색</li>
               </ul>
-              <a class="card-link" href="#sobinote-distribution" aria-label="소비노트 비공개 배포 안내">배포 안내 <span aria-hidden="true">↗</span></a>
+              <a class="card-link" href="#sobinote-distribution" aria-label="소비노트 자세히 보기 · 비공개 배포 안내">자세히 보기 <span aria-hidden="true">↗</span></a>
               <div class="tile-distribution" id="sobinote-distribution">
-                <p><strong>v1.4 · 비공개 배포</strong> 배포 권한을 받은 분만 APK를 받을 수 있습니다.</p>
+                <p><strong>비공개 배포</strong> 배포 권한을 받은 분만 APK를 받을 수 있습니다.</p>
               </div>
             </div>
             <div class="tile-media" data-product-details="sobinote"></div>
@@ -127,7 +167,7 @@
       <div class="wrap about-layout">
         <h2>OLLI 소개</h2>
         <div class="about-copy">
-          <p>OLLI는 일상에서 자주 쓰는 기록 도구를 만드는 독립 소프트웨어 프로젝트입니다.</p>
+          <p>OLLI는 일상의 기록과 이동을 돕는 앱를 만드는 독립 소프트웨어 프로젝트입니다.</p>
           <p>하루를 사진과 함께 돌아보고, 떠오른 생각을 목소리로 남기고, 거래와 지출을 정리하는 순간에 집중합니다. 앱마다 필요한 기능을 가까이 두어 기록하고 다시 찾는 일이 쉽도록 다듬습니다.</p>
         </div>
       </div>

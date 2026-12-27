@@ -1,5 +1,11 @@
 # 변경 이력
 
+## 2026-12-27 · 홈페이지 v1.1.0
+
+- `index.html`과 `assets/brand.css`에 밝은 앱 카드와 부채꼴 미리보기를 적용하고 소비노트 카드에 업데이트 정보 기준 v3.1을 표시했습니다.
+- 바다버스 카드에 실제 아이콘과 지도 화면을 적용했습니다 (`assets/app-icons/badabus.png`, `assets/screenshots/badabus.jpg`).
+- 바다버스 v0.3의 위치 권한, 실시간 정보 수신 제한, 비공개 테스트 참여 절차와 정책 링크를 추가했습니다.
+
 ## 2026-12-26 · 소비노트 3.0(20) 업데이트 정보
 
 - `sobinote/version.json`의 버전 코드를 20으로 맞추고 `apkUrl`을 v3.0의 sobinote.apk로 변경했습니다. 앱이 검증하는 `downloadUrl`은 최신 릴리스 페이지로 유지했습니다.
@@ -10,6 +16,9 @@
 - 앱이 확인하는 `downloadUrl`은 GitHub 최신 릴리스 페이지로 유지하고, `apkUrl`에 v2.2의 sobinote.apk 직접 다운로드 주소를 기록했습니다.
 
 ## 2026-12-06 · 홈페이지 v1.1.0
+
+<a id="dayora-1-6"></a>
+<a id="vocora-1-7"></a>
 
 - 보코라 v1.7과 데이오라 v1.6의 기능과 버전 정보를 갱신했습니다 (`index.html`, `apps/memora.html`, `apps/timora.html`).
 - 두 앱의 최신 GitHub 릴리스와 APK 다운로드를 연결하고, Android 직접 설치 안내와 변경 내역 링크를 추가했습니다.

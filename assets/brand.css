@@ -1,24 +1,25 @@
-/* DESIGN.md의 공통 색상과 간격입니다. 강조색은 링크·버튼·키보드 포커스에 적용됩니다. */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+/* 밝은 카드 테마의 공통 색상과 간격입니다. 강조색은 링크·버튼·키보드 포커스에 적용됩니다. */
 .brand-site {
   color-scheme: light;
   --text: #1d1d1f;
   --muted: #55555c;
-  --accent: #0066cc;
+  --accent: #0b6bcb;
   --focus: #0071e3;
-  --accent-dark: #2997ff;
+  --accent-dark: #075cae;
   --panel: #fff;
-  --canvas: #f5f5f7;
-  --dark: #272729;
-  --nav-bg: #000;
+  --canvas: #f6f7f9;
+  --nav-bg: #fffc;
   --line: #e0e0e0;
   --gutter: clamp(20px, 4.2vw, 64px);
   --section-space: clamp(48px, 7vw, 80px);
-  --display: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
-  background: var(--panel);
+  --display: "Pretendard Variable", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
+  background: var(--canvas);
   color: var(--text);
   font: 400 1.0625rem/1.55 var(--display);
 }
-.brand-site .wrap { max-width: 1440px; padding-inline: var(--gutter); }
+.brand-site .wrap { max-width: 1360px; padding-inline: var(--gutter); }
 .brand-site h1, .brand-site h2, .brand-site h3 {
   font-weight: 600;
   letter-spacing: -.035em;
@@ -27,10 +28,10 @@
 }
 .brand-site p { word-break: keep-all; overflow-wrap: anywhere; }
 .brand-site a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-.brand-site .top { background: var(--nav-bg); color: #fff; border: 0; }
+.brand-site .top { background: var(--nav-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 /* 상단 바 높이와 로고·메뉴 글자 크기는 아래 세 규칙에서 조정합니다. */
 .brand-site .nav { min-height: 64px; gap: 16px; }
-.brand-site .brand { font-size: clamp(1.5rem, 2.5vw, 1.75rem); font-weight: 750; letter-spacing: .13em; }
+.brand-site .brand { font-size: clamp(1.5rem, 2.5vw, 1.75rem); font-weight: 750; letter-spacing: -.05em; }
 .brand-site .brand span { color: var(--accent-dark); }
 .brand-site .links { gap: clamp(12px, 3vw, 32px); color: inherit; font-size: clamp(1rem, 1.8vw, 1.0625rem); }
 .brand-site .links a, .brand-site .brand { display: inline-flex; align-items: center; min-height: 44px; }
@@ -59,7 +60,7 @@
 .home-hero { background: var(--canvas); }
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 1fr 1.15fr;
   align-items: center;
   column-gap: clamp(24px, 7vw, 112px);
   row-gap: 32px;
@@ -76,15 +77,22 @@
   color: var(--muted);
   font-size: clamp(1.0625rem, 2vw, 1.25rem);
 }
-.hero-media {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: end;
-  gap: clamp(10px, 1.8vw, 24px);
+.home-hero h1 { font-size: clamp(2.5rem, 5.2vw, 4.5rem); font-weight: 800; letter-spacing: -.055em; }
+.home-hero .btn, .tile-distribution a:first-of-type { margin-right: 18px; }
+/* 화면 네 장의 겹침은 음수 여백으로, 양쪽 기울기는 각도로 조정합니다. */
+.hero-media { display: flex; align-items: center; justify-content: center; width: 100%; padding-block: 6%; }
+.hero-product { flex: 0 0 30%; min-width: 0; transform: translateY(var(--lift, 0%)) rotate(var(--angle)); }
+.hero-product + .hero-product { margin-left: -12%; }
+.hero-product:first-child { --angle: -12deg; --lift: 6%; }
+.hero-product:nth-child(2) { --angle: -4deg; }
+.hero-product:nth-child(3) { --angle: 4deg; }
+.hero-product:last-child { --angle: 12deg; --lift: 6%; }
+.hero-product .app-icon { width: 70%; height: auto; margin: auto; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-product { transition: translate .2s; }
+  .hero-product:hover { translate: 0 -8px; z-index: 1; }
 }
-.hero-product { display: grid; justify-items: center; min-width: 0; }
-.hero-product .app-icon { width: clamp(48px, 7.5vw, 96px); height: auto; aspect-ratio: 1; }
-/* 대표 화면의 최대 너비는 첫 화면 140px, 카드 220px입니다. 높이는 원본 비율에 따라 정해집니다. */
+/* 첫 화면은 배치 폭에 맞추고 카드 안에서는 최대 220px까지 표시합니다. */
 .product-screenshot {
   display: block;
   width: 100%;
@@ -92,34 +100,57 @@
   border-radius: 11px;
   box-shadow: 3px 5px 30px #0003;
 }
-.hero-product .product-screenshot { width: clamp(60px, 10.625vw, 140px); max-width: 100%; }
+.hero-product .product-screenshot { border: 3px solid white; border-radius: 8% / 4%; box-shadow: 0 14px 32px #182b5026; }
 .tile-media { align-self: center; min-width: 0; }
 .tile-media:empty { display: none; }
 .tile-media .product-screenshot { width: min(100%, 220px); margin-inline: auto; }
 .app-icon { display: block; flex: none; border-radius: 23%; object-fit: contain; }
 
-/* 앱 카탈로그의 밝고 어두운 바탕으로 영역을 구분합니다. 아이콘과 실제 스크린샷의 색은 콘텐츠에 속합니다. */
+/* 앱 카탈로그의 흰 카드와 앱별 강조색으로 영역을 구분합니다. 아이콘과 실제 스크린샷의 색은 콘텐츠에 속합니다. */
 .catalog, .brand-section { padding-block: var(--section-space); }
 .catalog h2, .brand-section h2 { margin: 0 0 24px; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.2; }
 .catalog-grid, .app-grid, .screenshot-grid { display: grid; gap: 20px; }
 .catalog-grid, .screenshot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .catalog-tile {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(16px, 2vw, 28px);
   padding: clamp(20px, 2.4vw, 32px);
-  background: var(--canvas);
+  background: var(--panel);
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 20px;
+  box-shadow: 0 6px 22px #0f172a08;
 }
+.catalog { padding-top: 24px; }
 .catalog-tile:has(.tile-media:empty) { grid-template-columns: minmax(0, 1fr); }
-.tile-vocora, .tile-ledger { background: var(--dark); color: #fff; --tile-muted: #ccc; }
-.tile-vocora .card-link, .tile-ledger .card-link { color: var(--accent-dark); }
-.tile-heading { margin-top: 12px; }
+/* 앱별 강조색은 상태 배지, 기능 목록과 상세 링크에 함께 적용합니다. */
+.tile-dayora { --accent: #7045af; --tint: #f3ecff; }
+.tile-vocora { --accent: #30644f; --tint: #e4f4ea; }
+.tile-ledger { --accent: #086597; --tint: #e2f4ff; }
+.tile-sobinote { --accent: #334663; --tint: #edf1f7; }
+.tile-bus { grid-column: 1 / -1; grid-template-columns: 1fr 18% 1fr; --tint: #ebf5ff; align-items: center; }
+.tile-copy { min-width: 0; }
+.tile-heading { display: inline-block; vertical-align: middle; }
+.tile-copy .app-icon { display: inline-block; vertical-align: middle; margin-right: 10px; }
+.status { display: table; margin-top: 16px; padding: 4px 11px; border-radius: 20px; background: var(--tint); color: var(--accent); font-size: .85rem; }
+.test-guide { background: var(--tint); padding: clamp(16px, 2.5vw, 36px); border-radius: 16px; overflow-wrap: anywhere; }
+.test-guide h3, .test-guide p { margin: 0 0 8px; }
+.test-guide ol { padding-left: 24px; color: #0757a6; font-weight: 700; }
+.test-guide a { display: inline-flex; align-items: center; min-height: 44px; }
+.test-guide a:hover { text-decoration: underline; }
+.test-guide small { display: block; color: #405573; font-weight: 400; word-break: keep-all; }
+.tile-distribution:target { background: var(--tint); }
+.tile-bus .product-screenshot { max-width: 200px; justify-self: center; }
+@media (max-width: 960px) {
+  .tile-bus { grid-template-columns: minmax(0, 1fr) 30%; }
+  .test-guide { grid-column: 1 / -1; }
+}
 /* 카드 제목과 소개 글자 크기는 화면 폭에 따라 아래 범위에서 커집니다. */
-.tile-heading h3 { margin: 0; font-size: clamp(1.875rem, 3vw, 2.5rem); line-height: 1.15; }
-.tile-heading span, .tile-copy p { color: var(--tile-muted, var(--muted)); }
+.tile-heading h3 { margin: 0; font-size: clamp(1.55rem, 2.25vw, 2rem); line-height: 1.15; }
+.tile-heading span, .tile-copy p { color: var(--muted); }
 .tile-heading span { font-size: .875rem; }
-.tile-copy p { margin: 12px 0 8px; font-size: clamp(1.125rem, 1.6vw, 1.25rem); }
+.tile-copy p { margin: 12px 0 8px; font-size: 1.0625rem; }
 .tile-copy .app-icon { width: 60px; height: 60px; }
 .tile-distribution { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
 .tile-distribution p { margin: 0; font-size: .875rem; }
@@ -129,17 +160,17 @@
 .tile-features {
   margin: 8px 0;
   padding: 0;
-  list-style: none;
-  color: var(--tile-muted, var(--muted));
+  list-style: inside;
+  color: var(--muted);
   font-size: 1rem;
 }
 .tile-features li {
   padding-block: 5px;
-  border-bottom: 1px solid currentColor;
+
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-.tile-features li:last-child { border-bottom: 0; }
+.tile-features li::marker { color: var(--accent); }
 
 /* 상세 페이지는 기존 기능 설명과 배포 링크를 공통 섹션으로 묶습니다. */
 .product-hero { padding-block: var(--section-space); text-align: center; }
@@ -163,7 +194,8 @@
 .download-panel .play-status { margin-bottom: 16px; }
 .install-guide { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
 .install-guide ol { padding-inline-start: 1.5em; color: var(--muted); }
-.brand-about, .brand-site footer { background: var(--canvas); }
+.brand-about, .brand-site footer { background: var(--panel); }
+.about-copy { line-height: 1.8; }
 .about-layout { display: grid; grid-template-columns: 1fr 2fr; align-items: baseline; gap: 16px 24px; }
 .about-layout h2, .about-layout p { margin: 0; }
 .about-layout p { color: var(--muted); }
@@ -177,21 +209,16 @@
 /* 가로 공간이 부족하면 카탈로그부터 한 열로 쌓고, 작은 휴대폰에서는 글과 미리보기도 세로로 배치합니다. */
 @media (max-width: 900px) {
   .catalog-grid { grid-template-columns: 1fr; }
-  .tile-ledger { background: var(--canvas); color: var(--text); --tile-muted: var(--muted); }
-  .tile-ledger .card-link { color: var(--accent); }
-  .tile-sobinote { background: var(--dark); color: #fff; --tile-muted: #ccc; }
-  .tile-sobinote .card-link { color: var(--accent-dark); }
-  .tile-sobinote .tile-distribution { border-color: #626267; }
 }
-@media (max-width: 680px) {
-  .hero-layout, .about-layout, .app-grid, .screenshot-grid { grid-template-columns: 1fr; }
-  .hero-media { max-width: 430px; }
+@media (max-width: 760px) {
+  .hero-layout, .about-layout, .app-grid, .screenshot-grid, .tile-bus { grid-template-columns: minmax(0, 1fr); }
+  .hero-media { max-width: 430px; justify-self: center; }
   .brand-site .foot { flex-direction: column; }
-  .home-hero h1, .product-hero h1 { font-size: 2.125rem; }
+  .product-hero h1 { font-size: 2rem; }
 }
-@media (max-width: 420px) {
-  .catalog-tile { grid-template-columns: 1fr; }
-  .home-hero h1, .product-hero h1 { font-size: 1.875rem; }
+@media (max-width: 540px) {
+  .catalog-tile { grid-template-columns: minmax(0, 1fr); }
+  .home-hero .lead { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.brand-site) { scroll-behavior: auto; }
