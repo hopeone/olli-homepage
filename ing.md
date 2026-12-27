@@ -10,3 +10,8 @@
 - index.html, apps/ledger.html, apps/memora.html, apps/timora.html과 assets/brand.css에 거래장부 명칭, 앱별 화면 모음, NewBiz 소개를 반영했습니다.
 - assets/screenshots의 기존 PNG 12장을 교체하고 소비노트 달력과 거래 내역 2장을 추가했습니다. 기존 정책 및 업데이트 JSON은 유지했습니다.
 - Edge에서 홈과 상세 페이지 3곳의 320·390·1280px 가로 넘침과 기존 링크 보존을 확인했습니다.
+
+## 2026-12-28 · 홈페이지 v1.1.0 · 소비노트 아이콘
+
+- 런처의 ic_sobinote.xml과 배경색 #191919를 사용해 assets/app-icons/sobinote-ledger-512.png를 생성했습니다. index.html 두 곳에서 기존 SVG와 다른 주소를 사용해 아이콘 캐시를 분리했습니다.
+- Edge의 390px 및 1280px 화면에서 카드가 새 PNG를 60×60으로 표시하는 것을 확인했습니다.
