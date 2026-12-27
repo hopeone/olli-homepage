@@ -108,9 +108,9 @@
 
 /* 앱 카탈로그의 흰 카드와 앱별 강조색으로 영역을 구분합니다. 아이콘과 실제 스크린샷의 색은 콘텐츠에 속합니다. */
 .catalog, .brand-section { padding-block: var(--section-space); }
-.catalog h2, .brand-section h2 { margin: 0 0 24px; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.2; }
+.catalog h2, .brand-section h2, .services h2, .gallery h2 { margin: 0 0 24px; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.2; }
 .catalog-grid, .app-grid, .screenshot-grid { display: grid; gap: 20px; }
-.catalog-grid, .screenshot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .catalog-tile {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
@@ -182,7 +182,18 @@
 .app-card, .download-panel, .screenshot-slot { padding: clamp(20px, 3vw, 32px); border-radius: 18px; background: var(--canvas); }
 .app-card h3, .screenshot-slot h3, .install-guide h3 { margin: 0; font-size: 1.25rem; }
 .app-card p, .screenshot-slot p, .download-panel p { margin: 8px 0 0; color: var(--muted); }
-.screenshot-slot { text-align: center; }
+/* 원본 비율을 유지하고 화면을 누르면 전체 크기로 연다. */
+.gallery, .services { padding-block: 0 var(--section-space); }
+.gallery p, .service-card p { color: var(--muted); }
+.gallery figure { margin: 0; min-width: 0; text-align: center; }
+.gallery figcaption { margin-top: 12px; font-weight: 600; }
+.screenshot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#sobinote-screens .screenshot-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.gallery a { display: block; max-width: 300px; margin: auto; box-shadow: 0 6px 22px #0f172a12; }
+.service-card { grid-template-columns: 1fr auto; align-items: center; }
+.service-card h3 { margin: 0; font-size: 2rem; }
+.service-card p { margin: 8px 0 0; }
+.tile-sobinote .card-link { margin-right: 12px; }
 .screenshot-grid img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .brand-site #download { padding-top: 0; }
 .download-panel { max-width: 900px; margin-inline: auto; }
@@ -211,7 +222,10 @@
   .catalog-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  .hero-layout, .about-layout, .app-grid, .screenshot-grid, .tile-bus { grid-template-columns: minmax(0, 1fr); }
+  .brand-site .nav, .brand-site .links { flex-wrap: wrap; }
+  #sobinote-screens .screenshot-grid, .screenshot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .service-card { grid-template-columns: 1fr; }
+  .hero-layout, .about-layout, .app-grid, .tile-bus { grid-template-columns: minmax(0, 1fr); }
   .hero-media { max-width: 430px; justify-self: center; }
   .brand-site .foot { flex-direction: column; }
   .product-hero h1 { font-size: 2rem; }
